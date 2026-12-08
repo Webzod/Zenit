@@ -34,7 +34,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="testimonios.css?v=1">
 
     <script type="application/ld+json">
     {
@@ -106,11 +107,9 @@
 
             <nav id="main-nav" aria-label="Navegación principal">
                 <ul>
-                    <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#proceso">Proceso</a></li>
-                    <li><a href="#precios">Precios</a></li>
-                    <li><a href="#pagos">Pagos</a></li>
+                    <li><a href="#portafolio">Portafolio</a></li>
+                    <li><a href="#precios">Planes</a></li>
                     <li><a href="#contacto" class="nav-contact-link">Contacto</a></li>
                 </ul>
             </nav>
@@ -137,29 +136,8 @@
                 <h1 class="hero-title" aria-label="Diseñamos webs que venden"><span id="typewriter" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span><span class="sr-only">Diseñamos webs que venden.</span></h1>
                 <p class="hero-subtitle">Transformamos tu idea en una página web profesional para presentar tu negocio y facilitar el contacto con tus clientes.</p>
                 <div class="hero-buttons">
-                    <a href="#servicios" class="btn-outline magnetic">Ver nuestro trabajo</a>
+                    <a href="#portafolio" class="btn-outline magnetic">Ver nuestro trabajo</a>
                     <a href="#contacto" class="btn-primary glow-violet go-contact magnetic">Hablar con un experto</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="stats-bar reveal">
-            <div class="container stats-grid">
-                <div class="stat-item">
-                    <h3>A medida</h3>
-                    <p>Diseño pensado para tu negocio</p>
-                </div>
-                <div class="stat-item">
-                    <h3>Responsive</h3>
-                    <p>Adaptado a móviles y computadoras</p>
-                </div>
-                <div class="stat-item">
-                    <h3>SEO inicial</h3>
-                    <p>Estructura optimizada desde el comienzo</p>
-                </div>
-                <div class="stat-item">
-                    <h3>Soporte</h3>
-                    <p>Actualizaciones mientras tu plan esté activo</p>
                 </div>
             </div>
         </section>
@@ -204,33 +182,65 @@
             </div>
         </section>
 
-        <section class="why-us section-pad reveal">
-            <div class="container why-grid">
-                <div class="why-text reveal-left">
-                    <h2 class="section-title left-align">No solo diseñamos webs.        Construimos herramientas    de ventas.</h2>
-                    <ul class="why-list">
-                        <li><strong>Enfoque a conversión:</strong> Cada botón y espacio está pensado para que el usuario contacte o compre.</li>
-                        <li><strong>Código limpio:</strong> Sin plantillas pesadas. Desarrollo a medida para máxima velocidad.</li>
-                        <li><strong>Comunicación clara:</strong> Hablamos tu idioma, sin tecnicismos innecesarios.</li>
-                        <li><strong>Diseño único:</strong> Tu marca es única, tu web no puede ser igual a las demás.</li>
-                        <li><strong>Soporte real:</strong> Estamos contigo incluso después del lanzamiento.</li>
-                    </ul>
-                </div>
-                <div class="why-code reveal-right">
-                    <div class="code-window">
-                        <div class="code-header">
-                            <span></span><span></span><span></span>
+        <!-- ===================== PORTAFOLIO ===================== -->
+        <section id="portafolio" class="portfolio section-pad reveal">
+            <div class="blob blob-cyan blob-portfolio-a" aria-hidden="true"></div>
+            <div class="container">
+                <div class="eyebrow center-badge">Proyectos reales</div>
+                <h2 class="section-title">Nuestro trabajo</h2>
+                <p class="portfolio-intro">Una tienda online real, funcionando hoy y vendiendo en Venezuela. Haz clic para visitarla.</p>
+
+                <article class="case-card reveal-scale">
+                    <a class="browser" href="https://urbancity-store.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visitar Urban City (se abre en una pestaña nueva)">
+                        <div class="browser-bar" aria-hidden="true">
+                            <span class="dots"><i></i><i></i><i></i></span>
+                            <span class="url">urbancity-store.vercel.app</span>
                         </div>
-                        <pre><code><span class="keyword">const</span> <span class="variable">Zenit</span> = {
-  <span class="property">focus</span>: <span class="string">"Conversión"</span>,
-  <span class="property">code</span>: <span class="string">"Limpio y Rápido"</span>,
-  <span class="property">design</span>: <span class="string">"Único"</span>,
-  <span class="method">deliverResults</span>() {
-    <span class="keyword">return</span> <span class="keyword">this</span>.<span class="property">focus</span> + <span class="property">Strategy</span>;
-  }
-};
-<span class="variable">Zenit</span>.<span class="method">deliverResults</span>(); <span class="comment">// 🚀 Crecimiento</span></code></pre>
+                        <div class="browser-viewport" data-preview>
+                            <iframe data-src="https://urbancity-store.vercel.app" title="Vista previa de Urban City" loading="lazy" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" aria-hidden="true"></iframe>
+                            <span class="preview-cta">Visitar sitio ↗</span>
+                        </div>
+                    </a>
+
+                    <div class="case-info">
+                        <div class="blog-tag">E-Commerce · Streetwear</div>
+                        <h3>Urban City</h3>
+                        <p>Tienda online de moda urbana y accesorios con envíos a toda Venezuela. Catálogo interactivo, bolsa de compras y pedido directo por WhatsApp.</p>
+                        <ul class="case-points">
+                            <li>Catálogos con filtros y ordenamiento por precio o nombre</li>
+                            <li>Precios en $ con equivalente en Bs según tasa BCV</li>
+                            <li>Bolsa de compras y cierre de pedido por WhatsApp</li>
+                            <li>Diseño de marca propio, responsive y rápido</li>
+                        </ul>
+                        <div class="tags"><span>[E-Commerce]</span><span>[Branding]</span><span>[Responsive]</span><span>[Multimoneda]</span></div>
+                        <a class="btn-primary glow-violet magnetic" href="https://urbancity-store.vercel.app" target="_blank" rel="noopener noreferrer">Visitar Urban City ↗</a>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================== TESTIMONIOS ===================== -->
+        <section id="testimonios" class="testimonials section-pad reveal">
+            <div class="blob blob-violet blob-testimonials-a" aria-hidden="true"></div>
+            <div class="container">
+                <div class="eyebrow center-badge">Clientes reales</div>
+                <h2 class="section-title">Lo que dicen de nosotros</h2>
+                <p class="testimonials-intro">La opinión de quien confió en Zénit para lanzar su negocio en internet.</p>
+
+                <div class="testimonials-grid">
+                    <figure class="testimonial-card reveal-scale">
+                        <blockquote class="testimonial-quote">
+                            <p>Mi experiencia con Zénit ha sido fantástica. Crearon mi tienda Urban City superando todas mis expectativas: el proceso fue impecable y los resultados han sido los mejores. ¡Mil gracias por impulsar mi negocio al siguiente nivel!</p>
+                        </blockquote>
+                        <figcaption class="testimonial-author">
+                            <img class="testimonial-avatar" src="assets/testimonio-urbancity.webp" width="64" height="64" loading="lazy" alt="Foto del propietario de Urban City">
+                            <div>
+                                <span class="testimonial-name">Propietario de Urban City</span>
+                                <span class="testimonial-role">Tienda online · Streetwear</span>
+                            </div>
+                            <a class="testimonial-link" href="https://urbancity-store.vercel.app" target="_blank" rel="noopener noreferrer">Ver la tienda ↗</a>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -349,72 +359,12 @@
                     </div>
                 </div>
                 <p class="pricing-terms">El pago se realiza mensualmente en la fecha acordada al solicitar tu plan. Las actualizaciones de contenido están totalmente incluidas mientras tu plan se mantenga activo. En caso de cancelar, recibirás todos los archivos de tu página web.</p>
-            </div>
-        </section>
-
-        <section id="pagos" class="payments section-pad reveal">
-            <div class="blob blob-violet blob-payments-a" aria-hidden="true"></div>
-            <div class="container">
-                <div class="eyebrow center-badge">Hacemos simple tu inversión</div>
-                <h2 class="section-title">Métodos de <span class="gradient-text">Pago</span></h2>
-                <p class="payments-intro">Aceptamos múltiples plataformas y tu moneda preferida para que puedas empezar desde cualquier lugar, sin complicaciones.</p>
-                <div class="payments-grid">
-                    <div class="payment-card reveal-scale">
-                        <div class="payment-icon">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 8v5"/><path d="m9.5 10.5 2.5-2.5 2.5 2.5"/></svg>
-                        </div>
-                        <h3>Pago Móvil</h3>
-                        <div class="payment-tag">BS.</div>
-                    </div>
-                    <div class="payment-card reveal-scale">
-                        <div class="payment-icon">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 12l9 10 9-10Z"/><path d="M12 6.5 7 12l5 5.5 5-5.5Z"/></svg>
-                        </div>
-                        <h3>Binance</h3>
-                        <div class="payment-tag">USDT / CRIPTO</div>
-                    </div>
-                    <div class="payment-card reveal-scale">
-                        <div class="payment-icon">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10v.01"/><path d="M18 14v.01"/></svg>
-                        </div>
-                        <h3>Divisa</h3>
-                        <div class="payment-tag">DIVISAS ($/€)</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="blog" class="blog section-pad reveal">
-            <div class="blob blob-cyan blob-blog-a" aria-hidden="true"></div>
-            <div class="container">
-                <h2 class="section-title">Blog · Recursos para tu negocio</h2>
-                <p class="blog-intro">Artículos seleccionados sobre diseño web, SEO y rendimiento para que tomes mejores decisiones digitales. Al hacer clic se abren en una pestaña nueva.</p>
-                <div class="blog-grid">
-                    <a class="blog-card reveal-scale" href="https://sapyensdev.com/blog/diseno-web-profesional-guia-empresas/" target="_blank" rel="noopener noreferrer">
-                        <div class="blog-tag">Diseño Web</div>
-                        <h3>Diseño Web Profesional para Empresas: Guía Completa 2026</h3>
-                        <p>Qué diferencia una web profesional de una que solo ocupa un dominio, y los 5 criterios medibles que definen un buen proyecto web.</p>
-                        <span class="blog-link">Leer artículo →</span>
-                    </a>
-                    <a class="blog-card reveal-scale" href="https://websbarcelona.com/blog/guia-diseno-web-2026" target="_blank" rel="noopener noreferrer">
-                        <div class="blog-tag">Tendencias</div>
-                        <h3>Guía Completa Diseño Web 2026: Todo lo que Necesitas Saber</h3>
-                        <p>Tendencias visuales, Core Web Vitals, Schema Markup y cuánto tiempo real toma construir una web profesional a medida.</p>
-                        <span class="blog-link">Leer artículo →</span>
-                    </a>
-                    <a class="blog-card reveal-scale" href="https://nerade.com/blog/diseno-y-desarrollo-web-2026" target="_blank" rel="noopener noreferrer">
-                        <div class="blog-tag">SEO & Rendimiento</div>
-                        <h3>Diseño y Desarrollo Web en 2026: la guía esencial</h3>
-                        <p>Por qué la velocidad, la accesibilidad y las microinteracciones inteligentes marcan la diferencia frente a una web genérica.</p>
-                        <span class="blog-link">Leer artículo →</span>
-                    </a>
-                    <a class="blog-card reveal-scale" href="https://mailchimp.com/es/resources/small-business-website-design-tips/" target="_blank" rel="noopener noreferrer">
-                        <div class="blog-tag">Pymes</div>
-                        <h3>Diseño web para pequeñas empresas: Guía paso a paso</h3>
-                        <p>Consejos prácticos de branding, espacio en blanco y velocidad de carga aplicados a negocios pequeños.</p>
-                        <span class="blog-link">Leer artículo →</span>
-                    </a>
-                </div>
+                <p class="pricing-payments">
+                    <strong>Aceptamos:</strong>
+                    <span>📱 Pago Móvil (Bs.)</span>
+                    <span>💎 Binance (USDT / cripto)</span>
+                    <span>💵 Divisas ($/€)</span>
+                </p>
             </div>
         </section>
 
@@ -457,7 +407,6 @@
                         <div class="accordion-body" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" aria-hidden="true">
                             <p>Las actualizaciones de contenido están incluidas mientras tu plan esté activo. Envíame los cambios durante la semana y los aplicaré los sábados o domingos. Nuevas páginas, secciones o funciones se cotizan aparte.</p>
                         </div>
-                    </div>
                     </div>
                 </div>
             </div>
@@ -585,7 +534,7 @@
             <article class="policy-content">
                 <p class="eyebrow">Zénit Digital</p>
                 <h1 id="privacy-title">Política de privacidad</h1>
-                <p class="policy-updated">Última actualización: 1 de noviembre de 2026</p>
+                <p class="policy-updated">Última actualización: 8 de diciembre de 2026</p>
 
                 <p>Esta política explica qué información puede procesarse cuando visitas zenitcorex.vercel.app o decides contactar con Zénit Digital. No utilizamos Google Analytics, píxeles publicitarios ni herramientas propias de seguimiento de visitas.</p>
 
@@ -600,6 +549,7 @@
                 <ul>
                     <li>El sitio está alojado en Vercel. El proveedor de alojamiento puede procesar datos técnicos de conexión, como la dirección IP, fecha y hora de las solicitudes, para entregar y proteger el sitio. Consulta la <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">política de privacidad de Vercel</a> para conocer sus prácticas.</li>
                     <li>La tipografía se carga desde Google Fonts. Al solicitar esos archivos, el navegador puede transmitir datos técnicos a Google; consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.</li>
+                    <li>La sección de portafolio muestra una vista previa incrustada de urbancity-store.vercel.app, alojado en Vercel. Al cargarse, ese sitio puede procesar datos técnicos de conexión según su propia configuración.</li>
                     <li>Si eliges contactar por WhatsApp, la información que envíes será tratada por WhatsApp conforme a sus propios términos y <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</li>
                 </ul>
 
@@ -644,17 +594,13 @@
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>Servicios</span>
         </a>
-        <a href="#proceso" class="mnav-item" data-target="proceso">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Proceso</span>
+        <a href="#portafolio" class="mnav-item" data-target="portafolio">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Portafolio</span>
         </a>
         <a href="#precios" class="mnav-item" data-target="precios">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.82 0l4.36-4.36a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
             <span>Planes</span>
-        </a>
-        <a href="#pagos" class="mnav-item" data-target="pagos">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            <span>Pagos</span>
         </a>
         <a href="#contacto" class="mnav-item" data-target="contacto">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -662,6 +608,6 @@
         </a>
     </nav>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>
