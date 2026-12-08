@@ -34,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 loader.style.display = 'none';
                 document.body.classList.add('loaded');
-                initCounters();
             }, 500);
         }, 800);
     }
@@ -59,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         animateCursor();
 
         // Hover effects
-        const interactiveElements = document.querySelectorAll('a, button, input, textarea, select, .service-card, .blog-card');
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea, select, .service-card');
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
@@ -106,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================================================
-       3. HEADER
+       3b. HEADER
        ========================================================================== */
     const header = document.getElementById('header');
 
@@ -281,52 +280,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================================================
-       7. ANIMATED COUNTERS
-       ========================================================================== */
-    const counters = document.querySelectorAll('.counter');
-    let countersStarted = false;
-
-    function initCounters() {
-        if(countersStarted) return;
-        
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    countersStarted = true;
-                    counters.forEach(counter => {
-                        const target = +counter.getAttribute('data-target');
-                        if (prefersReducedMotion) {
-                            counter.innerText = target;
-                            return;
-                        }
-
-                        const duration = 2000;
-                        const increment = target / (duration / 16);
-                        
-                        let current = 0;
-                        const updateCounter = () => {
-                            current += increment;
-                            if (current < target) {
-                                counter.innerText = Math.ceil(current);
-                                requestAnimationFrame(updateCounter);
-                            } else {
-                                counter.innerText = target;
-                            }
-                        };
-                        updateCounter();
-                    });
-                    counterObserver.disconnect();
-                }
-            });
-        }, { threshold: 0.5 });
-        
-        const statsSection = document.querySelector('.stats-bar');
-        if(statsSection) counterObserver.observe(statsSection);
-    }
-
-    if (prefersReducedMotion) initCounters();
-
-    /* ==========================================================================
        8. TILT 3D
        ========================================================================== */
     if (!isTouchDevice() && !prefersReducedMotion) {
@@ -424,6 +377,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function salirDeContacto(hash) {
         document.body.classList.remove('show-contacto');
         document.body.classList.remove('show-privacidad');
+
+        // Al salir de la vista aislada, la barra móvil marca la sección de destino
+        const destinoId = hash ? hash.slice(1) : '';
+        setActiveMobileNav(mobileNavMap[destinoId] || 'inicio');
+
         if (hash && hash !== '#' && hash !== '#contacto') {
             history.replaceState(null, '', hash);
             setTimeout(() => {
@@ -543,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             document.body.classList.remove('show-contacto');
             document.body.classList.remove('show-privacidad');
+            setActiveMobileNav('inicio');
         }
     });
 
@@ -721,12 +680,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ==========================================================================
        16. BARRA DE NAVEGACIÓN INFERIOR (SOLO MÓVIL)
+       5 íconos: Inicio, Servicios, Portafolio, Planes y Contacto.
        Marca el ícono activo según la sección visible en pantalla, y también
        al hacer clic (para respuesta inmediata antes de que termine el scroll).
+       La sección sin ícono propio (Proceso) se agrupa bajo "Planes".
        ========================================================================== */
     const mobileNavItems = document.querySelectorAll('.mnav-item');
-    const mobileNavSectionIds = ['inicio', 'servicios', 'proceso', 'precios', 'pagos'];
-    const mobileNavSections = mobileNavSectionIds
+
+    // sección observada -> ícono que se resalta
+    const mobileNavMap = {
+        inicio: 'inicio',
+        servicios: 'servicios',
+        portafolio: 'portafolio',
+        testimonios: 'portafolio',
+        proceso: 'precios',
+        precios: 'precios'
+    };
+    const mobileNavSections = Object.keys(mobileNavMap)
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
@@ -752,13 +722,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Actualiza el ítem activo según la sección visible al hacer scroll
     // Cuando se activa la vista de Contacto (por cualquier vía), marcar su ícono
     document.querySelectorAll('a[href="#contacto"], .go-contact, .nav-contact-link').forEach(el => {
         el.addEventListener('click', () => setActiveMobileNav('contacto'));
     });
     if (window.location.hash === '#contacto') setActiveMobileNav('contacto');
 
+    // Actualiza el ítem activo según la sección visible al hacer scroll
     if (mobileNavSections.length && 'IntersectionObserver' in window) {
         const mobileNavObserver = new IntersectionObserver((entries) => {
             // Si el usuario está viendo la vista aislada de Contacto, no tocar la barra
@@ -774,10 +744,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
             if (mostVisible && maxRatio > 0) {
-                setActiveMobileNav(mostVisible.id);
+                setActiveMobileNav(mobileNavMap[mostVisible.id]);
             }
         }, { threshold: [0.2, 0.35, 0.5, 0.65, 0.8] });
 
         mobileNavSections.forEach(section => mobileNavObserver.observe(section));
     }
 });
+/* ==========================================================================
+   PORTAFOLIO: vista previa escalada del sitio (iframe con carga diferida)
+   ========================================================================== */
+(function () {
+    const DESKTOP_WIDTH = 1280;
+
+    document.querySelectorAll('[data-preview]').forEach(function (wrap) {
+        const frame = wrap.querySelector('iframe');
+        if (!frame) return;
+
+        function fit() {
+            const w = wrap.clientWidth;
+            if (w) frame.style.transform = 'scale(' + (w / DESKTOP_WIDTH) + ')';
+        }
+        fit();
+
+        // Reajusta al cambiar el tamaño (y al volver desde la vista de Contacto,
+        // donde el contenedor tenía ancho 0 mientras estaba oculto)
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(fit).observe(wrap);
+        } else {
+            window.addEventListener('resize', fit);
+        }
+
+        // Carga el sitio solo cuando la sección se acerca a la pantalla
+        function load() {
+            if (!frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+        }
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(function (entries, obs) {
+                if (entries[0].isIntersecting) {
+                    load();
+                    obs.disconnect();
+                }
+            }, { rootMargin: '300px' });
+            io.observe(wrap);
+        } else {
+            load();
+        }
+    });
+})();
